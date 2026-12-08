@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>FASTSUB — تحويل من أوروبا إلى مصر والسودان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070d1f; --bg2:#0a1228; --panel:#0e1730; --panel2:#111d3d;
+    --line:rgba(148,170,255,.16); --line2:rgba(148,170,255,.28);
+    --text:#f4f6ff; --muted:#a7b0c8; --faint:#7c87a3;
+    --gold:#ffc24d; --gold2:#f5a623; --gold-ink:#241a02;
+    --green:#3ddc97; --red:#ff7a7a; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; overflow-x:clip}
+  body{overflow-x:clip}
+  .hero-grid>*,.grid2>*,.grid3>*,.rates>*,.steps>*,.totals>*,.sell-preview>*{min-width:0}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit}
+  button,[role="button"],select,summary{min-height:44px}
+  input:not([type="checkbox"],[type="radio"]),textarea{min-height:44px}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:6px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  .num{direction:ltr; unicode-bidi:embed; font-variant-numeric:tabular-nums}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(7,13,31,.88); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex; align-items:center; gap:18px; padding:12px 0; flex-wrap:wrap}
+  .logo{font-weight:900; font-size:1.45rem; letter-spacing:.5px; direction:ltr}
+  .logo b{color:var(--gold); font-weight:900}
+  nav{display:flex; gap:4px; margin-inline-start:auto; flex-wrap:wrap}
+  nav a{
+    text-decoration:none; color:var(--muted); font-weight:600; font-size:.95rem;
+    padding:10px 12px; border-radius:10px; display:inline-flex; align-items:center; min-height:44px;
+  }
+  nav a:hover{color:var(--text); background:rgba(148,170,255,.08)}
+  .admin-back{
+    margin-inline-start:auto; background:var(--gold); color:var(--gold-ink); border:0;
+    border-radius:999px; padding:8px 18px; font-weight:800; font-size:.9rem; cursor:pointer; min-height:44px;
+  }
+  .admin-back[hidden]{display:none}
+  body:not([data-view="customer"]) nav{display:none}
+
+  /* ---------- admin gate ---------- */
+  .gate-wrap{max-width:440px; margin:64px auto 24px; padding:0 20px}
+  .gate-card{text-align:center; padding:36px 28px}
+  .gate-lock{
+    width:56px; height:56px; margin:0 auto 16px; border-radius:16px;
+    background:rgba(255,194,77,.12); color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .gate-card h2{margin:0 0 6px; font-size:1.5rem; font-weight:900}
+  .gate-card p{color:var(--muted); margin:0 0 22px; font-size:.95rem}
+  .gate-card input{text-align:center; letter-spacing:6px; font-size:1.3rem; font-weight:800}
+  .gate-card .btn{width:100%; margin-top:14px}
+  .gate-error{color:var(--red); font-weight:700; font-size:.92rem; margin-top:14px; display:none}
+  .admin-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+  .admin-actions .btn{padding:10px 20px; min-height:46px; font-size:.95rem}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(720px 420px at 12% 30%, rgba(64,92,220,.35), transparent 65%),
+      radial-gradient(640px 420px at 88% 90%, rgba(124,58,237,.28), transparent 65%),
+      linear-gradient(180deg,#0a1430, var(--bg));
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background-image:linear-gradient(rgba(148,170,255,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(148,170,255,.05) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(80% 90% at 50% 40%, #000 40%, transparent 100%);
+  }
+  .hero-grid{
+    position:relative; display:grid; grid-template-columns:1.15fr .85fr;
+    gap:40px; align-items:center; padding:64px 20px 72px;
+  }
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid rgba(255,194,77,.45); color:var(--gold);
+    background:rgba(255,194,77,.08); border-radius:999px;
+    padding:5px 14px; font-size:.85rem; font-weight:700;
+  }
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+  h1{font-size:clamp(2.1rem,5.2vw,3.6rem); line-height:1.3; margin:18px 0 14px; font-weight:900}
+  h1 .gold{color:var(--gold)}
+  .lede{color:var(--muted); font-size:1.08rem; margin:0 0 26px; max-width:34rem}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border-radius:14px; padding:13px 24px; font-weight:800; font-size:1rem;
+    text-decoration:none; cursor:pointer; border:1px solid transparent; min-height:50px;
+  }
+  .btn-gold{background:linear-gradient(180deg,var(--gold),var(--gold2)); color:var(--gold-ink);
+    box-shadow:0 10px 28px rgba(245,166,35,.28)}
+  .btn-gold:hover{filter:brightness(1.06)}
+  .btn-ghost{background:rgba(14,23,48,.6); color:var(--text); border-color:var(--line2)}
+  .btn-ghost:hover{border-color:var(--gold)}
+  .btn[disabled]{opacity:.45; cursor:not-allowed}
+  .hero-note{color:var(--faint); font-size:.88rem; margin-top:16px}
+  .globe-box{position:relative; display:flex; justify-content:center}
+  .globe{width:min(340px,78vw); aspect-ratio:1; opacity:.95}
+  .route-chip{
+    position:absolute; background:rgba(14,23,48,.92); border:1px solid var(--line2);
+    border-radius:12px; padding:8px 14px; font-weight:800; font-size:.9rem;
+    box-shadow:0 12px 30px rgba(0,0,0,.35); white-space:nowrap;
+  }
+  .route-chip small{display:block; color:var(--muted); font-weight:600; font-size:.75rem; line-height:1.4}
+  .chip-eu{top:6%; inset-inline-start:2%}
+  .chip-eg{bottom:16%; inset-inline-end:0}
+  .chip-sd{bottom:-2%; inset-inline-start:6%}
+  .route-chip .code{color:var(--gold); direction:ltr; unicode-bidi:embed}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0 8px}
+  .sec-head{margin-bottom:24px}
+  .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem); margin:0 0 6px; font-weight:900}
+  .sec-head p{color:var(--muted); margin:0; max-width:42rem}
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+  }
+
+  /* rates */
+  .rates{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .rate-card{position:relative; overflow:hidden}
+  .rate-card::after{
+    content:""; position:absolute; width:220px; height:220px; border-radius:50%;
+    border:34px solid rgba(148,170,255,.06); top:-110px; inset-inline-end:-70px; pointer-events:none;
+  }
+  .rate-route{font-weight:900; font-size:1.15rem; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .rate-route .arrow{color:var(--gold)}
+  .rate-route .code{color:var(--gold); direction:ltr; unicode-bidi:embed; font-size:.95rem;
+    border:1px solid rgba(255,194,77,.4); border-radius:8px; padding:1px 8px}
+  .rate-label{color:var(--muted); font-size:.9rem; margin-top:16px}
+  .rate-value{font-size:clamp(1.7rem,4vw,2.4rem); font-weight:900; line-height:1.35}
+  .rate-value .unit{font-size:1rem; color:var(--muted); font-weight:700}
+  .rate-value.pending{color:var(--muted); font-size:1.5rem}
+  .rate-meta{color:var(--faint); font-size:.85rem; margin-top:6px}
+
+  /* forms */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  label.f{display:block; font-weight:700; font-size:.92rem; margin-bottom:8px; color:var(--muted)}
+  input[type="number"],input[type="text"],input[type="password"],select,textarea{
+    width:100%; background:#0a1330; color:var(--text);
+    border:1px solid var(--line2); border-radius:12px; padding:12px 14px;
+  }
+  input::placeholder,textarea::placeholder{color:var(--faint)}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold); outline:none;
+    box-shadow:0 0 0 3px rgba(255,194,77,.18)}
+  .dest-toggle{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .dest-toggle button{
+    background:#0a1330; color:var(--muted); border:1px solid var(--line2);
+    border-radius:12px; padding:12px; cursor:pointer; font-weight:800; font-size:1rem;
+  }
+  .dest-toggle button[aria-pressed="true"]{
+    color:var(--gold-ink); background:linear-gradient(180deg,var(--gold),var(--gold2)); border-color:transparent;
+  }
+  .quick{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .quick button{
+    background:transparent; color:var(--muted); border:1px solid var(--line2);
+    border-radius:999px; padding:6px 16px; cursor:pointer; font-weight:700; min-height:40px;
+  }
+  .quick button:hover{color:var(--gold); border-color:var(--gold)}
+  .result{
+    margin-top:20px; border:1px solid rgba(255,194,77,.45); border-radius:14px;
+    background:rgba(255,194,77,.06); padding:18px 20px;
+  }
+  .result .r-label{color:var(--muted); font-size:.9rem; font-weight:700}
+  .result .r-value{font-size:clamp(1.6rem,4.4vw,2.3rem); font-weight:900; color:var(--gold); line-height:1.4}
+  .result .r-sub{color:var(--muted); font-size:.9rem}
+  .fine{color:var(--faint); font-size:.85rem; margin-top:14px}
+
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; counter-reset:step}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .step .n{
+    width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background:rgba(255,194,77,.12); color:var(--gold); font-weight:900; font-size:1.15rem; margin-bottom:12px;
+  }
+  .step h3{margin:0 0 6px; font-size:1.05rem}
+  .step p{margin:0; color:var(--muted); font-size:.93rem}
+
+  /* order */
+  .msg-box{
+    background:#0a1330; border:1px dashed var(--line2); border-radius:14px;
+    padding:18px; white-space:pre-wrap; font-size:.98rem; line-height:1.9; min-height:170px;
+  }
+  .copy-row{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:16px}
+  .copied{color:var(--green); font-weight:800; display:none}
+
+  /* faq */
+  details{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:4px 20px; margin-bottom:12px}
+  summary{cursor:pointer; font-weight:800; padding:12px 0; display:flex; align-items:center}
+  details p{color:var(--muted); margin:0 0 16px}
+
+  /* admin */
+  .admin-banner{
+    border:1px solid rgba(255,194,77,.45); background:rgba(255,194,77,.07);
+    border-radius:var(--radius); padding:20px 24px; margin-top:36px;
+  }
+  .admin-banner h2{margin:0 0 4px; font-size:1.5rem; font-weight:900}
+  .admin-banner p{color:var(--muted); margin:0}
+  .sell-preview{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
+  .sell-preview .sp{background:#0a1330; border:1px solid var(--line); border-radius:14px; padding:16px}
+  .sp .sp-label{color:var(--muted); font-size:.88rem; font-weight:700}
+  .sp .sp-value{font-size:1.5rem; font-weight:900; color:var(--gold)}
+  .sp .sp-sub{color:var(--faint); font-size:.85rem}
+  .totals{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0}
+  .totals .t{background:#0a1330; border:1px solid var(--line); border-radius:14px; padding:16px}
+  .totals .t-label{color:var(--muted); font-size:.88rem; font-weight:700}
+  .totals .t-value{font-size:1.45rem; font-weight:900}
+  .log-list{display:flex; flex-direction:column; gap:10px}
+  .log-item{
+    display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+    background:#0a1330; border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+  }
+  .log-item .li-main{font-weight:800}
+  .log-item .li-sub{color:var(--muted); font-size:.88rem}
+  .log-item .li-profit{margin-inline-start:auto; color:var(--green); font-weight:900; text-align:end}
+  .log-item .li-profit small{display:block; color:var(--faint); font-weight:600}
+  .del-btn{
+    background:transparent; border:1px solid var(--line2); color:var(--red);
+    border-radius:10px; padding:8px 14px; cursor:pointer; font-weight:700; min-height:40px;
+  }
+  .empty{color:var(--muted); border:1px dashed var(--line2); border-radius:14px; padding:22px; text-align:center}
+
+  footer{border-top:1px solid var(--line); margin-top:64px; padding:28px 0 40px; color:var(--faint); font-size:.88rem}
+  .foot{display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap}
+  .foot p{margin:0; max-width:44rem}
+  .foot .logo{font-size:1.2rem; margin-inline-start:auto}
+
+  body[data-view="customer"] .view-admin,
+  body[data-view="customer"] .view-gate{display:none}
+  body[data-view="admin"] .view-customer,
+  body[data-view="admin"] .view-gate{display:none}
+  body[data-view="gate"] .view-customer,
+  body[data-view="gate"] .view-admin{display:none}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:minmax(0,1fr); padding:44px 20px 56px; gap:28px}
+    .globe-box{order:2}
+    .rates,.grid2,.sell-preview{grid-template-columns:minmax(0,1fr)}
+    .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .grid3,.totals{grid-template-columns:minmax(0,1fr)}
+    nav{display:none}
+    section{padding-top:42px}
+    h1{font-size:clamp(1.85rem,8.5vw,2.6rem)}
+    .lede{font-size:1rem}
+  }
+  @media (max-width:520px){
+    .steps{grid-template-columns:minmax(0,1fr)}
+    .bar{gap:10px}
+    .logo{font-size:1.25rem}
+    .card{padding:18px}
+    .wrap{padding:0 16px}
+    .hero-grid{padding-inline:16px}
+    .cta-row .btn{flex:1 1 auto; padding-inline:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body data-view="customer">
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">FAST<b>SUB</b></div>
+    <nav aria-label="أقسام الموقع">
+      <a href="#rates">أسعار اليوم</a>
+      <a href="#calc">الحاسبة</a>
+      <a href="#how">خطوات التحويل</a>
+      <a href="#order">اطلب تحويل</a>
+      <a href="#faq">أسئلة شائعة</a>
+    </nav>
+    <button type="button" class="admin-back" id="btnBackAdmin" hidden>رجوع للوحة الإدارة</button>
+  </div>
+</header>
+
+<!-- ===================== CUSTOMER VIEW ===================== -->
+<div class="view-customer">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><i></i> للسودانيين في أوروبا ومصر</span>
+        <h1>حوّل قروشك من أوروبا<br>لمصر والسودان <span class="gold">بسعر واضح من البداية</span></h1>
+        <p class="lede">شوف سعر اليوم، واحسب المبلغ الحيصل بالضبط، وجهّز طلبك في دقيقة. السعر النهائي بنأكّدو ليك قبل ما تدفع أي حاجة — مافي مفاجآت بعد التحويل.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#order">اطلب تحويل الآن</a>
+          <a class="btn btn-ghost" href="#rates">شوف أسعار اليوم</a>
+        </div>
+        <p class="hero-note">الدفع باليورو عبر Revolut، والتسليم بالجنيه في مصر أو السودان حسب اتفاقنا وقت تأكيد الطلب.</p>
+      </div>
+      <div class="globe-box" aria-hidden="true">
+        <svg class="globe" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="86" stroke="rgba(148,170,255,.45)" stroke-width="1.2"/>
+          <ellipse cx="100" cy="100" rx="42" ry="86" stroke="rgba(148,170,255,.35)"/>
+          <ellipse cx="100" cy="100" rx="72" ry="86" stroke="rgba(148,170,255,.22)"/>
+          <ellipse cx="100" cy="100" rx="86" ry="34" stroke="rgba(148,170,255,.3)"/>
+          <ellipse cx="100" cy="100" rx="86" ry="64" stroke="rgba(148,170,255,.18)"/>
+          <text x="100" y="118" text-anchor="middle" font-size="46" font-weight="800" fill="#ffc24d" font-family="Cairo,sans-serif">€</text>
+        </svg>
+        <div class="route-chip chip-eu">أوروبا <span class="code">EUR €</span><small>من هنا بتدفع</small></div>
+        <div class="route-chip chip-eg">مصر <span class="code">EGP</span><small>التسليم بالجنيه المصري</small></div>
+        <div class="route-chip chip-sd">السودان <span class="code">SDG</span><small>التسليم بالجنيه السوداني</small></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+
+    <section id="rates">
+      <div class="sec-head">
+        <h2>أسعار التحويل اليوم</h2>
+        <p>دا السعر الحتستلم بيهو بالفعل — شامل نسبتنا، وبدون رسوم مخفية. اختار المسار البهمّك واتأكد من زمن آخر تحديث قبل ما تقرّر.</p>
+      </div>
+      <div class="rates">
+        <div class="card rate-card">
+          <div class="rate-route">أوروبا <span class="arrow">←</span> مصر <span class="code">EUR → EGP</span></div>
+          <div class="rate-label">كل 1 يورو يساوي</div>
+          <div class="rate-value pending" id="rateEgpValue">سعر اليوم لسّع ما اتنشر</div>
+          <div class="rate-meta" id="rateEgpMeta">اطلب السعر الحالي وقت تأكيد طلبك، أو جرّب الحاسبة بسعر تقريبي.</div>
+        </div>
+        <div class="card rate-card">
+          <div class="rate-route">أوروبا <span class="arrow">←</span> السودان <span class="code">EUR → SDG</span></div>
+          <div class="rate-label">كل 1 يورو يساوي</div>
+          <div class="rate-value pending" id="rateSdgValue">سعر اليوم لسّع ما اتنشر</div>
+          <div class="rate-meta" id="rateSdgMeta">اطلب السعر الحالي وقت تأكيد طلبك، أو جرّب الحاسبة بسعر تقريبي.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="sec-head">
+        <h2>احسب قيمة تحويلك</h2>
+        <p>دخّل المبلغ باليورو واختار الوجهة، وحتعرف المبلغ الحيصل المستلم.</p>
+      </div>
+      <div class="card">
+        <div class="grid2">
+          <div>
+            <label class="f" for="calcAmount">المبلغ باليورو (€)</label>
+            <input type="number" id="calcAmount" inputmode="decimal" min="0" step="any" placeholder="مثال: 100" value="100">
+            <div class="quick" aria-label="مبالغ سريعة">
+              <button type="button" data-amt="50">€50</button>
+              <button type="button" data-amt="100">€100</button>
+              <button type="button" data-amt="200">€200</button>
+              <button type="button" data-amt="500">€500</button>
+              <button type="button" data-amt="1000">€1,000</button>
+            </div>
+          </div>
+          <div>
+            <span class="f" id="destLabel" style="display:block;font-weight:700;font-size:.92rem;margin-bottom:8px;color:var(--muted)">وجهة التحويل</span>
+            <div class="dest-toggle" role="group" aria-labelledby="destLabel">
+              <button type="button" id="destEgp" aria-pressed="true">مصر — جنيه مصري</button>
+              <button type="button" id="destSdg" aria-pressed="false">السودان — جنيه سوداني</button>
+            </div>
+            <label class="f" for="calcRate" style="margin-top:16px">سعر التحويل (لكل 1 يورو)</label>
+            <input type="number" id="calcRate" inputmode="decimal" min="0" step="any" placeholder="حيتملى براهو أول ما يتنشر سعر اليوم">
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="r-label">المبلغ الحيصل المستلم</div>
+          <div class="r-value" id="calcResult">دخّل السعر عشان تحسب</div>
+          <div class="r-sub" id="calcSub"></div>
+        </div>
+        <p class="fine">الحاسبة شغّالة بالسعر الدخّلتو بس. السعر النهائي وطريقة التسليم وموعدها بنأكّدهم ليك قبل تنفيذ أي تحويل.</p>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="sec-head">
+        <h2>التحويل بيتم كيف؟</h2>
+        <p>أربع خطوات واضحة، وكل خطوة بتتأكد قبل البعدها.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>جهّز طلبك</h3><p>عبّي نموذج الطلب تحت: المبلغ، الوجهة، وبيانات المستلم، وانسخ نص الطلب الجاهز.</p></div>
+        <div class="step"><div class="n">2</div><h3>تأكيد السعر</h3><p>بنأكّد ليك سعر اليوم النهائي والمبلغ الحيصل وطريقة التسليم — قبل ما تدفع.</p></div>
+        <div class="step"><div class="n">3</div><h3>ادفع باليورو</h3><p>بعد التأكيد، حوّل المبلغ باليورو عبر Revolut بالبيانات الحتصلك، وخلّي الإيصال معاك.</p></div>
+        <div class="step"><div class="n">4</div><h3>التسليم والتأكيد</h3><p>بنسلّم المقابل بالجنيه في مصر أو السودان، وبنرسل ليك تأكيد الاستلام.</p></div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="sec-head">
+        <h2>اطلب تحويل</h2>
+        <p>عبّي البيانات وحيتجهّز ليك نص طلب مرتّب تنسخو وترسلو لينا. ما تدفع أي مبلغ إلا بعد ما نأكّد ليك السعر والبيانات.</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="grid2" style="gap:14px">
+            <div>
+              <label class="f" for="ordName">اسمك</label>
+              <input type="text" id="ordName" placeholder="الاسم الكريم" autocomplete="name">
+            </div>
+            <div>
+              <label class="f" for="ordAmount">المبلغ باليورو (€)</label>
+              <input type="number" id="ordAmount" inputmode="decimal" min="0" step="any" placeholder="مثال: 200">
+            </div>
+            <div>
+              <label class="f" for="ordDest">الوجهة</label>
+              <select id="ordDest">
+                <option value="EGP">مصر — جنيه مصري</option>
+                <option value="SDG">السودان — جنيه سوداني</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="ordMethod">طريقة التسليم المفضلة</label>
+              <select id="ordMethod">
+                <option>حساب بنكي</option>
+                <option>محفظة إلكترونية</option>
+                <option>كاش / استلام يدوي</option>
+                <option>حسب المتوفّر وقت التأكيد</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="ordRecipient">اسم المستلم</label>
+              <input type="text" id="ordRecipient" placeholder="اسم المستلم بالكامل">
+            </div>
+            <div>
+              <label class="f" for="ordContact">رقم تواصل المستلم</label>
+              <input type="text" id="ordContact" inputmode="tel" placeholder="رقم الهاتف / واتساب">
+            </div>
+          </div>
+          <label class="f" for="ordNotes" style="margin-top:14px">ملاحظات (اختياري)</label>
+          <textarea id="ordNotes" rows="2" placeholder="أي تفاصيل إضافية عن الطلب"></textarea>
+        </div>
+        <div class="card">
+          <label class="f">نص الطلب الجاهز للإرسال</label>
+          <div class="msg-box" id="orderMsg"></div>
+          <div class="copy-row">
+            <button type="button" class="btn btn-gold" id="copyOrder">انسخ نص الطلب</button>
+            <span class="copied" id="copiedNote">اتنسخ ✓ الصقو في رسالتك لينا</span>
+          </div>
+          <p class="fine">النسخ بيحفظ النص في جهازك بس — إرسال الطلب منك إنت مباشرة، والدفع بعد تأكيدنا للسعر والبيانات.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <h2>أسئلة الناس بتسألها كتير</h2>
+      </div>
+      <details>
+        <summary>السعر المعروض دا نهائي ولا حيتغيّر؟</summary>
+        <p>السعر المعروض هو سعر اليوم المعلن، لكن ممكن يتحرّك مع السوق. السعر البيلزم الطلب هو البنأكّدو ليك قبل الدفع، وبعد التأكيد ما بيتغيّر في طلبك.</p>
+      </details>
+      <details>
+        <summary>في رسوم زيادة فوق السعر؟</summary>
+        <p>نسبتنا محسوبة أصلاً جوّة السعر المعروض، فالمبلغ البتحسبو في الحاسبة هو ذاتو الحيصل المستلم. ولو في أي تكلفة زيادة لطريقة تسليم معينة حنقولها ليك قبل التأكيد، ما بعدو.</p>
+      </details>
+      <details>
+        <summary>أدفع كيف من أوروبا؟</summary>
+        <p>الدفع باليورو عبر Revolut بعد تأكيد الطلب. حنرسل ليك بيانات الدفع الصحيحة وقت التأكيد — ما تحوّل لأي بيانات تصلك من مصدر تاني، وخلّي إيصال التحويل معاك لحدّي ما يصلك تأكيد التسليم.</p>
+      </details>
+      <details>
+        <summary>التسليم بياخد زمن قدر شنو؟</summary>
+        <p>بيتحدّد حسب الوجهة وطريقة التسليم وحجم الطلب، وبنأكّدو ليك قبل الدفع. ما بنوعدك بموعد ما بنقدر نلتزم بيهو.</p>
+      </details>
+      <details>
+        <summary>الحد الأدنى والأقصى للتحويل قدر شنو؟</summary>
+        <p>الحدود بتتأكد وقت الطلب حسب السيولة المتوفّرة في الوجهة في الوقت داك. أرسل طلبك بالمبلغ الدايرو وحنأكّد ليك إمكانية تنفيذو قبل أي دفع.</p>
+      </details>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===================== ADMIN GATE (owner only, via #admin) ===================== -->
+<div class="view-gate">
+  <div class="gate-wrap">
+    <div class="card gate-card">
+      <div class="gate-lock" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+      <h2>دخول الإدارة</h2>
+      <p>الصفحة دي لصاحب الموقع بس. دخّل رمز الدخول عشان تفتح لوحة تحديث الأسعار.</p>
+      <form id="gateForm">
+        <label class="f" for="gateCode" style="text-align:start">رمز الدخول</label>
+        <input type="password" id="gateCode" inputmode="numeric" autocomplete="current-password" placeholder="••••••" aria-describedby="gateError">
+        <button type="submit" class="btn btn-gold" id="gateBtn">افتح اللوحة</button>
+        <div class="gate-error" id="gateError" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ADMIN VIEW ===================== -->
+<div class="view-admin">
+  <main class="wrap">
+    <div class="admin-banner">
+      <h2>لوحة إدارة FASTSUB</h2>
+      <p>من هنا بتجهّز سعر اليوم بعد نسبتك، وبتحسب ربحك قبل ما توافق على أي طلب، وبتسجّل عملياتك. اللوحة دي ما ظاهرة للزوار — الدخول ليها برابط الإدارة الخاص ورمز الدخول بس.</p>
+      <div class="admin-actions">
+        <button type="button" class="btn btn-ghost" id="btnPreview">عاين واجهة العميل</button>
+        <button type="button" class="btn btn-ghost" id="btnLock">اقفل اللوحة</button>
+      </div>
+    </div>
+
+    <section id="publish">
+      <div class="sec-head">
+        <h2>نشر سعر اليوم</h2>
+        <p>دخّل سعر السوق الحالي لكل وجهة ونسبتك، وحنحسب سعر البيع الحيظهر للعميل: سعر السوق ناقص نسبتك.</p>
+      </div>
+      <div class="card">
+        <div class="grid3">
+          <div>
+            <label class="f" for="mktEgp">سعر السوق — يورو / جنيه مصري</label>
+            <input type="number" id="mktEgp" inputmode="decimal" min="0" step="any" placeholder="مثال: 55.50">
+          </div>
+          <div>
+            <label class="f" for="mktSdg">سعر السوق — يورو / جنيه سوداني</label>
+            <input type="number" id="mktSdg" inputmode="decimal" min="0" step="any" placeholder="سعر السوق الحالي">
+          </div>
+          <div>
+            <label class="f" for="marginPct">نسبتك (%)</label>
+            <input type="number" id="marginPct" inputmode="decimal" min="0" max="50" step="any" placeholder="مثال: 1.5">
+          </div>
+        </div>
+        <div class="sell-preview">
+          <div class="sp">
+            <div class="sp-label">سعر البيع للعميل — مصر (EGP)</div>
+            <div class="sp-value num" id="sellEgp">—</div>
+            <div class="sp-sub" id="sellEgpSub">دخّل سعر السوق والنسبة</div>
+          </div>
+          <div class="sp">
+            <div class="sp-label">سعر البيع للعميل — السودان (SDG)</div>
+            <div class="sp-value num" id="sellSdg">—</div>
+            <div class="sp-sub" id="sellSdgSub">دخّل سعر السوق والنسبة</div>
+          </div>
+        </div>
+        <div class="copy-row">
+          <button type="button" class="btn btn-gold" id="publishBtn">جهّز الأسعار وعاينها</button>
+          <button type="button" class="btn btn-ghost" id="downloadRates" disabled>نزّل ملف الأسعار rates.json</button>
+          <span class="copied" id="publishedNote">اتجهّزت ✓ عاينها في واجهة العميل، ونزّل الملف للنشر العام</span>
+        </div>
+        <p class="fine">المعاينة هنا في جلستك إنت بس. عشان الأسعار الجديدة تصل كل الزوار، نزّل ملف <span class="num">rates.json</span> وارفعه في مستودع GitHub مكان الملف القديم بنفس الاسم — الموقع بيقرأ الأسعار منو تلقائياً لكل زائر.</p>
+      </div>
+    </section>
+
+    <section id="profit">
+      <div class="sec-head">
+        <h2>حاسبة ربح العملية</h2>
+        <p>قبل ما توافق على طلب: دخّل مبلغ العميل وسعر السوق ونسبتك، وشوف ربحك باليورو وبالعملة المحلية.</p>
+      </div>
+      <div class="card">
+        <div class="grid3">
+          <div>
+            <label class="f" for="pfAmount">مبلغ العميل باليورو (€)</label>
+            <input type="number" id="pfAmount" inputmode="decimal" min="0" step="any" placeholder="مثال: 200" value="200">
+          </div>
+          <div>
+            <label class="f" for="pfMarket">سعر السوق (لكل 1 يورو)</label>
+            <input type="number" id="pfMarket" inputmode="decimal" min="0" step="any" placeholder="سعر السوق الحالي">
+          </div>
+          <div>
+            <label class="f" for="pfMargin">نسبتك (%)</label>
+            <input type="number" id="pfMargin" inputmode="decimal" min="0" max="50" step="any" placeholder="مثال: 1.5">
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="r-label">ربحك من العملية</div>
+          <div class="r-value" id="pfResult">دخّل سعر السوق والنسبة</div>
+          <div class="r-sub" id="pfSub"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="log">
+      <div class="sec-head">
+        <h2>سجل العمليات</h2>
+        <p>سجّل كل عملية بعد تنفيذها عشان تتابع حجم شغلك وربحك. السجل محفوظ في الجلسة دي بس — صدّرو CSV قبل ما تقفل الصفحة.</p>
+      </div>
+      <div class="card">
+        <div class="grid3">
+          <div>
+            <label class="f" for="logAmount">المبلغ باليورو (€)</label>
+            <input type="number" id="logAmount" inputmode="decimal" min="0" step="any" placeholder="مثال: 200">
+          </div>
+          <div>
+            <label class="f" for="logDest">الوجهة</label>
+            <select id="logDest">
+              <option value="EGP">مصر — EGP</option>
+              <option value="SDG">السودان — SDG</option>
+            </select>
+          </div>
+          <div>
+            <label class="f" for="logClient">العميل (اختياري)</label>
+            <input type="text" id="logClient" placeholder="اسم العميل">
+          </div>
+          <div>
+            <label class="f" for="logMarket">سعر السوق وقتها</label>
+            <input type="number" id="logMarket" inputmode="decimal" min="0" step="any" placeholder="لكل 1 يورو">
+          </div>
+          <div>
+            <label class="f" for="logSell">سعر البيع للعميل</label>
+            <input type="number" id="logSell" inputmode="decimal" min="0" step="any" placeholder="لكل 1 يورو">
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button type="button" class="btn btn-gold" id="addLog" style="width:100%">أضف العملية</button>
+          </div>
+        </div>
+
+        <div class="totals">
+          <div class="t"><div class="t-label">عدد العمليات</div><div class="t-value num" id="totCount">0</div></div>
+          <div class="t"><div class="t-label">إجمالي الحجم</div><div class="t-value num" id="totVolume">€0</div></div>
+          <div class="t"><div class="t-label">إجمالي الربح (معادل باليورو)</div><div class="t-value num" id="totProfit">€0</div></div>
+        </div>
+
+        <div class="log-list" id="logList">
+          <div class="empty" id="logEmpty">لسّع مافي عمليات مسجّلة في الجلسة دي.</div>
+        </div>
+
+        <div class="copy-row">
+          <button type="button" class="btn btn-ghost" id="exportCsv">تصدير السجل CSV</button>
+          <span class="fine" style="margin:0">التصدير بينزّل ملف في جهازك بتقدر تفتحو في Excel أو Google Sheets.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>FASTSUB — أسعار التحويل المعروضة استرشادية وممكن تتغيّر مع السوق، والسعر الملزم لأي طلب هو البنتأكد منو قبل الدفع. اتأكد دايماً من بيانات الدفع والتسليم قبل تنفيذ أي تحويل، وخلّي إيصالاتك معاك.</p>
+    <div class="logo">FAST<b>SUB</b></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n, dec){
+    if(!isFinite(n)) return "—";
+    return n.toLocaleString("en-US",{minimumFractionDigits:dec||0, maximumFractionDigits:dec||0});
+  };
+  var num = function(id){
+    var v = parseFloat($(id).value);
+    return isFinite(v) && v > 0 ? v : null;
+  };
+
+  /* ---------- owner-only admin access ----------
+     No admin entry is shown to visitors. The owner opens the page with
+     #admin in the address and enters his access code; the panel then
+     stays unlocked for this browser session only. */
+  var ADMIN_CODE_HASH = "62b3a6c5ecf436c6cac8aad693833af9fb8f474bd927a2999c07c10483a610fd";
+  var adminUnlocked = false;
+  var gateAttempts = 0;
+  var gateLockedUntil = 0;
+
+  function setView(v){
+    document.body.setAttribute("data-view", v);
+    $("btnBackAdmin").hidden = !(adminUnlocked && v === "customer");
+    window.scrollTo({top:0});
+  }
+  function routeFromHash(){
+    if(window.location.hash === "#admin"){
+      setView(adminUnlocked ? "admin" : "gate");
+      if(!adminUnlocked) setTimeout(function(){ $("gateCode").focus(); }, 50);
+    } else if(document.body.getAttribute("data-view") !== "customer"){
+      setView("customer");
+    }
+  }
+  window.addEventListener("hashchange", routeFromHash);
+
+  function sha256Hex(text){
+    if(!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.reject(new Error("no-crypto"));
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+  function gateFail(msg){
+    var e = $("gateError");
+    e.textContent = msg;
+    e.style.display = "block";
+    $("gateCode").value = "";
+    $("gateCode").focus();
+  }
+  $("gateForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var now = Date.now();
+    if(now < gateLockedUntil){
+      gateFail("محاولات كتيرة غلط. استنى شوية وجرّب تاني.");
+      return;
+    }
+    var code = $("gateCode").value.trim();
+    if(!code){ gateFail("دخّل رمز الدخول أول."); return; }
+    $("gateBtn").disabled = true;
+    sha256Hex("fastsub-admin:" + code).then(function(hash){
+      $("gateBtn").disabled = false;
+      if(hash === ADMIN_CODE_HASH){
+        adminUnlocked = true;
+        gateAttempts = 0;
+        $("gateError").style.display = "none";
+        $("gateCode").value = "";
+        setView("admin");
+      } else {
+        gateAttempts++;
+        if(gateAttempts >= 5){
+          gateLockedUntil = Date.now() + 30000;
+          gateAttempts = 0;
+          gateFail("الرمز غلط، والمحاولات اتقفلت 30 ثانية.");
+        } else {
+          gateFail("الرمز غلط. اتأكد منو وجرّب تاني.");
+        }
+      }
+    }, function(){
+      $("gateBtn").disabled = false;
+      gateFail("الدخول بيشتغل من رابط الموقع الآمن https بس.");
+    });
+  });
+  $("btnPreview").addEventListener("click", function(){ setView("customer"); });
+  $("btnBackAdmin").addEventListener("click", function(){
+    if(adminUnlocked) setView("admin");
+  });
+  $("btnLock").addEventListener("click", function(){
+    adminUnlocked = false;
+    $("gateCode").value = "";
+    if(window.history && history.replaceState){
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    setView("customer");
+  });
+
+  /* ---------- published rates ---------- */
+  var published = { EGP:null, SDG:null };
+  var unitName = { EGP:"جنيه مصري", SDG:"جنيه سوداني" };
+
+  function applyRate(dest, value, updatedText){
+    if(!value || !isFinite(value) || value <= 0) return false;
+    published[dest] = Math.round(value * 10000) / 10000;
+    var valueEl = $(dest === "EGP" ? "rateEgpValue" : "rateSdgValue");
+    var metaEl = $(dest === "EGP" ? "rateEgpMeta" : "rateSdgMeta");
+    valueEl.classList.remove("pending");
+    valueEl.innerHTML = '<span class="num">' + fmt(published[dest], 4) + '</span> <span class="unit">' + unitName[dest] + '</span>';
+    metaEl.textContent = (updatedText ? "آخر تحديث: " + updatedText + ". " : "") +
+      "السعر شامل النسبة، والنهائي بنأكّدو ليك قبل الدفع.";
+    return true;
+  }
+  function formatUpdated(raw){
+    if(!raw) return "";
+    var d = new Date(raw);
+    if(isNaN(d.getTime())) return String(raw);
+    return d.toLocaleDateString("ar-SD-u-nu-latn",{day:"numeric",month:"long",year:"numeric"}) +
+      " — " + d.toLocaleTimeString("ar-SD-u-nu-latn",{hour:"numeric",minute:"2-digit"});
+  }
+  /* Published prices live in rates.json next to this page, so every
+     visitor reads the same numbers the owner last published. */
+  function pickRate(obj, keys){
+    if(!obj || typeof obj !== "object") return null;
+    for(var i = 0; i < keys.length; i++){
+      var v = parseFloat(obj[keys[i]]);
+      if(isFinite(v) && v > 0) return v;
+    }
+    return null;
+  }
+  function loadPublishedRates(){
+    if(!window.fetch) return;
+    fetch("rates.json", {cache:"no-store"}).then(function(res){
+      if(!res.ok) throw new Error("no rates file");
+      return res.json();
+    }).then(function(data){
+      var src = (data && data.rates && typeof data.rates === "object") ? data.rates : data;
+      var updated = formatUpdated(data && (data.updated_at || data.updatedAt || data.updated || data.date));
+      var egp = pickRate(src, ["eur_egp","eurEgp","EUR_EGP","egp","EGP","egypt"]);
+      var sdg = pickRate(src, ["eur_sdg","eurSdg","EUR_SDG","sdg","SDG","sudan"]);
+      var anyEgp = applyRate("EGP", egp, updated);
+      var anySdg = applyRate("SDG", sdg, updated);
+      var any = anyEgp || anySdg;
+      if(any){
+        if(published[calcDest]) $("calcRate").value = published[calcDest];
+        updateCalc(); updateOrder();
+      }
+    }).catch(function(){ /* no published file yet: keep the pending state */ });
+  }
+
+  /* ---------- calculator ---------- */
+  var calcDest = "EGP";
+  function setDest(d){
+    calcDest = d;
+    $("destEgp").setAttribute("aria-pressed", d === "EGP" ? "true" : "false");
+    $("destSdg").setAttribute("aria-pressed", d === "SDG" ? "true" : "false");
+    if(published[d]) $("calcRate").value = published[d];
+    updateCalc();
+  }
+  $("destEgp").addEventListener("click", function(){ setDest("EGP"); });
+  $("destSdg").addEventListener("click", function(){ setDest("SDG"); });
+
+  function updateCalc(){
+    var amt = num("calcAmount"), rate = num("calcRate");
+    if(amt && rate){
+      $("calcResult").textContent = fmt(amt * rate, 2) + " " + unitName[calcDest];
+      $("calcSub").textContent = "مقابل €" + fmt(amt, 2) + " بسعر " + fmt(rate, 4) + " لكل يورو — قبل تأكيد السعر النهائي.";
+    } else if(!rate){
+      $("calcResult").textContent = "دخّل السعر عشان تحسب";
+      $("calcSub").textContent = published[calcDest] ? "" :
+        "سعر اليوم لسّع ما اتنشر — دخّل سعر تقريبي أو اطلب السعر الحالي.";
+    } else {
+      $("calcResult").textContent = "دخّل المبلغ باليورو";
+      $("calcSub").textContent = "";
+    }
+  }
+  $("calcAmount").addEventListener("input", updateCalc);
+  $("calcRate").addEventListener("input", updateCalc);
+  Array.prototype.forEach.call(document.querySelectorAll(".quick button"), function(b){
+    b.addEventListener("click", function(){
+      $("calcAmount").value = b.getAttribute("data-amt");
+      updateCalc();
+    });
+  });
+
+  /* ---------- order message ---------- */
+  function updateOrder(){
+    var name = $("ordName").value.trim();
+    var amt = num("ordAmount");
+    var dest = $("ordDest").value;
+    var method = $("ordMethod").value;
+    var recipient = $("ordRecipient").value.trim();
+    var contact = $("ordContact").value.trim();
+    var notes = $("ordNotes").value.trim();
+    var lines = ["طلب تحويل — FASTSUB"];
+    lines.push("الاسم: " + (name || "—"));
+    lines.push("المبلغ: " + (amt ? "€" + fmt(amt, 2) : "—"));
+    lines.push("الوجهة: " + (dest === "EGP" ? "مصر (جنيه مصري)" : "السودان (جنيه سوداني)"));
+    if(published[dest] && amt){
+      lines.push("السعر المعلن: " + fmt(published[dest], 4) + " لكل يورو");
+      lines.push("المبلغ المتوقع للمستلم: " + fmt(amt * published[dest], 2) + " " + unitName[dest]);
+    } else {
+      lines.push("داير تأكيد سعر اليوم النهائي قبل الدفع.");
+    }
+    lines.push("طريقة التسليم المفضلة: " + method);
+    lines.push("المستلم: " + (recipient || "—"));
+    lines.push("رقم تواصل المستلم: " + (contact || "—"));
+    if(notes) lines.push("ملاحظات: " + notes);
+    $("orderMsg").textContent = lines.join("\n");
+  }
+  ["ordName","ordAmount","ordDest","ordMethod","ordRecipient","ordContact","ordNotes"].forEach(function(id){
+    $(id).addEventListener("input", updateOrder);
+    $(id).addEventListener("change", updateOrder);
+  });
+  $("copyOrder").addEventListener("click", function(){
+    var text = $("orderMsg").textContent;
+    function done(){
+      $("copiedNote").style.display = "inline";
+      setTimeout(function(){ $("copiedNote").style.display = "none"; }, 3500);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- admin: publish rates ---------- */
+  function sellRate(market, margin){
+    if(!market || margin === null || margin === undefined) return null;
+    return market * (1 - margin / 100);
+  }
+  function marginVal(id){
+    var v = parseFloat($(id).value);
+    return isFinite(v) && v >= 0 && v < 100 ? v : null;
+  }
+  function updateSellPreview(){
+    var m = marginVal("marginPct");
+    [["mktEgp","sellEgp","sellEgpSub","EGP"],["mktSdg","sellSdg","sellSdgSub","SDG"]].forEach(function(t){
+      var market = num(t[0]);
+      var sell = (market && m !== null) ? sellRate(market, m) : null;
+      if(sell){
+        $(t[1]).textContent = fmt(sell, 4);
+        $(t[2]).textContent = "سوق " + fmt(market, 4) + " − نسبتك " + fmt(m, 2) + "% = ربح " +
+          fmt(market - sell, 4) + " " + unitName[t[3]] + " لكل يورو";
+      } else {
+        $(t[1]).textContent = "—";
+        $(t[2]).textContent = "دخّل سعر السوق والنسبة";
+      }
+    });
+  }
+  ["mktEgp","mktSdg","marginPct"].forEach(function(id){
+    $(id).addEventListener("input", updateSellPreview);
+  });
+
+  var preparedRates = null;
+  $("publishBtn").addEventListener("click", function(){
+    var m = marginVal("marginPct");
+    var now = new Date();
+    var updatedText = formatUpdated(now.toISOString());
+    var payload = { updated_at: now.toISOString() };
+    var any = false;
+    [["mktEgp","EGP","eur_egp"],["mktSdg","SDG","eur_sdg"]].forEach(function(t){
+      var market = num(t[0]);
+      if(market && m !== null){
+        var sell = Math.round(sellRate(market, m) * 10000) / 10000;
+        payload[t[2]] = sell;
+        if(applyRate(t[1], sell, updatedText)) any = true;
+      } else if(published[t[1]]){
+        payload[t[2]] = published[t[1]];
+      }
+    });
+    if(any){
+      preparedRates = payload;
+      $("downloadRates").disabled = false;
+      if(published[calcDest]) $("calcRate").value = published[calcDest];
+      updateCalc(); updateOrder();
+      $("publishedNote").style.display = "inline";
+      setTimeout(function(){ $("publishedNote").style.display = "none"; }, 5000);
+    }
+  });
+  $("downloadRates").addEventListener("click", function(){
+    if(!preparedRates) return;
+    var blob = new Blob([JSON.stringify(preparedRates, null, 2) + "\n"], {type:"application/json;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "rates.json";
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  /* ---------- admin: profit calculator ---------- */
+  function updateProfit(){
+    var amt = num("pfAmount"), market = num("pfMarket"), m = marginVal("pfMargin");
+    if(amt && market && m !== null){
+      var sell = sellRate(market, m);
+      var profitLocal = amt * (market - sell);
+      var profitEur = profitLocal / market;
+      $("pfResult").textContent = "€" + fmt(profitEur, 2);
+      $("pfSub").textContent = "سعر البيع للعميل " + fmt(sell, 4) + " — العميل حيستلم " +
+        fmt(amt * sell, 2) + "، وربحك بالعملة المحلية " + fmt(profitLocal, 2) +
+        " (قبل أي تكاليف تسليم).";
+    } else {
+      $("pfResult").textContent = "دخّل سعر السوق والنسبة";
+      $("pfSub").textContent = "";
+    }
+  }
+  ["pfAmount","pfMarket","pfMargin"].forEach(function(id){
+    $(id).addEventListener("input", updateProfit);
+  });
+
+  /* ---------- admin: transaction log ---------- */
+  var log = [];
+  function renderLog(){
+    var list = $("logList");
+    list.innerHTML = "";
+    if(!log.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = "لسّع مافي عمليات مسجّلة في الجلسة دي.";
+      list.appendChild(e);
+    }
+    var volume = 0, profit = 0;
+    log.forEach(function(item, idx){
+      volume += item.amount;
+      profit += item.profitEur;
+      var row = document.createElement("div");
+      row.className = "log-item";
+      var main = document.createElement("div");
+      var title = document.createElement("div");
+      title.className = "li-main";
+      title.textContent = "€" + fmt(item.amount, 2) + " ← " + (item.dest === "EGP" ? "مصر" : "السودان") +
+        (item.client ? " — " + item.client : "");
+      var sub = document.createElement("div");
+      sub.className = "li-sub";
+      sub.textContent = item.date + " · سوق " + fmt(item.market, 4) + " · بيع " + fmt(item.sell, 4) +
+        " · المستلم " + fmt(item.amount * item.sell, 2) + " " + unitName[item.dest];
+      main.appendChild(title); main.appendChild(sub);
+      var prof = document.createElement("div");
+      prof.className = "li-profit";
+      prof.innerHTML = "+€" + fmt(item.profitEur, 2) + "<small>ربح " + fmt(item.profitLocal, 2) + " " + unitName[item.dest] + "</small>";
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del-btn"; del.textContent = "حذف";
+      del.setAttribute("aria-label", "حذف العملية رقم " + (idx + 1));
+      del.addEventListener("click", function(){
+        log.splice(idx, 1); renderLog();
+      });
+      row.appendChild(main); row.appendChild(prof); row.appendChild(del);
+      list.appendChild(row);
+    });
+    $("totCount").textContent = fmt(log.length);
+    $("totVolume").textContent = "€" + fmt(volume, 2);
+    $("totProfit").textContent = "€" + fmt(profit, 2);
+  }
+  $("addLog").addEventListener("click", function(){
+    var amt = num("logAmount"), market = num("logMarket"), sell = num("logSell");
+    if(!amt || !market || !sell){
+      $("logAmount").focus();
+      return;
+    }
+    var profitLocal = amt * (market - sell);
+    log.unshift({
+      date: new Date().toLocaleDateString("ar-SD-u-nu-latn",{day:"numeric",month:"short",year:"numeric"}),
+      amount: amt, dest: $("logDest").value, client: $("logClient").value.trim(),
+      market: market, sell: sell,
+      profitLocal: profitLocal, profitEur: profitLocal / market
+    });
+    $("logAmount").value = ""; $("logClient").value = "";
+    renderLog();
+  });
+  $("exportCsv").addEventListener("click", function(){
+    if(!log.length) return;
+    var rows = [["date","amount_eur","destination","client","market_rate","sell_rate","received_local","profit_local","profit_eur"]];
+    log.slice().reverse().forEach(function(i){
+      rows.push([i.date, i.amount, i.dest, i.client, i.market, i.sell,
+        (i.amount * i.sell).toFixed(2), i.profitLocal.toFixed(2), i.profitEur.toFixed(2)]);
+    });
+    var csv = rows.map(function(r){
+      return r.map(function(c){ return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
+    }).join("\n");
+    var blob = new Blob(["\ufeff" + csv], {type:"text/csv;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "fastsub-operations.csv";
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  updateCalc(); updateOrder(); updateSellPreview(); updateProfit(); renderLog();
+  routeFromHash();
+  loadPublishedRates();
+})();
+</script>
+</body>
+</html>

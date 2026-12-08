@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة أسعار FASTSUB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#080f24;color:#f3f5ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:20px}
+main{width:min(100%,480px);background:linear-gradient(145deg,#19264d,#111a35);border:1px solid #354574;border-radius:24px;padding:26px;box-shadow:0 20px 60px #0005}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}.logo span{color:#f5bd55}
+h1{font-size:23px;margin:20px 0 8px}p{color:#aebbd3;line-height:1.7;font-size:14px}
+label{display:block;margin:17px 0 7px;color:#c0c9df;font-size:14px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #3a4b78;background:#0a132b;color:white;font-size:16px;outline:none}
+button{width:100%;border:0;border-radius:12px;padding:15px;margin-top:20px;background:linear-gradient(135deg,#ffd477,#e9aa43);color:#21182a;font-weight:800;font-size:16px}
+#status{margin-top:15px;font-size:14px;line-height:1.6}.hint{font-size:12px;color:#8998b8;margin-top:16px}
+</style></head>
+<body><main>
+<div class="logo">FAST<span>SUB</span></div>
+<h1>لوحة تحديث الأسعار</h1>
+<p>أدخل سعر اليورو في كل مسار، ثم احفظ. ستظهر الأسعار الجديدة على الموقع مع وقت التحديث.</p>
+<label for="api">رابط Worker (مرة واحدة)</label><input id="api" type="url" placeholder="https://اسمك.workers.dev">
+<label for="password">كلمة مرور الإدارة</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور السرية">
+<label for="egp">1 يورو = جنيه مصري</label><input id="egp" type="number" min="0" step="any" placeholder="مثلاً 55">
+<label for="sdg">1 يورو = جنيه سوداني</label><input id="sdg" type="number" min="0" step="any" placeholder="أدخل السعر">
+<button id="save">حفظ الأسعار</button><div id="status" role="status"></div>
+<div class="hint">لا تشارك رابط هذه الصفحة أو كلمة المرور مع الآخرين. لا تحفظ الصفحة كلمة المرور على جهازك.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),status=$("status");
+$("save").addEventListener("click",async()=>{
+ const api=$("api").value.trim().replace(/\/$/,""),password=$("password").value;
+ const egp=Number($("egp").value),sdg=Number($("sdg").value);
+ if(!/^https:\/\//.test(api)||!password||!egp||!sdg){status.textContent="أكمل رابط Worker وكلمة المرور والسعرين أولاً.";return}
+ $("save").disabled=true;status.textContent="جارٍ حفظ الأسعار…";
+ try{
+  const res=await fetch(api+"/admin/update",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+password},body:JSON.stringify({egp,sdg})});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||"تعذر الحفظ");
+  status.textContent="تم حفظ السعرين بنجاح. وقت التحديث: "+new Date(data.rates.updatedAt).toLocaleString("ar-EG");
+ }catch(e){status.textContent="لم يتم الحفظ: "+e.message}
+ finally{$("save").disabled=false}
+});
+</script></body></html>

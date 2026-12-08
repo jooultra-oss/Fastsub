@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="FASTSUB — تحويل من أوروبا إلى السودان ومصر والسعودية. عبّي الفورم وبيصلك سعر اليوم في واتساب." />
+<link rel="icon" href="data:," />
+<title>FASTSUB — تحويل من أوروبا إلى السودان ومصر والسعودية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070d1f;
+    --panel:#0e1730;
+    --panel2:#111d3d;
+    --field:#0a1330;
+    --line:rgba(148,170,255,.16);
+    --line2:rgba(148,170,255,.3);
+    --text:#f4f6ff;
+    --muted:#a7b0c8;
+    --faint:#7c87a3;
+    --gold:#ffc24d;
+    --gold2:#f5a623;
+    --gold-ink:#241a02;
+    --wa:#25d366;
+    --wa-dark:#128c4b;
+    --red:#ff8f8f;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{overflow-x:clip}
+  body{
+    margin:0; overflow-x:clip;
+    background:
+      radial-gradient(760px 460px at 12% 0%, rgba(64,92,220,.32), transparent 65%),
+      radial-gradient(640px 420px at 92% 78%, rgba(124,58,237,.22), transparent 65%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:8px}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  .num{direction:ltr; unicode-bidi:embed; font-variant-numeric:tabular-nums}
+
+  header{border-bottom:1px solid var(--line)}
+  .bar{display:flex; align-items:center; gap:16px; padding:14px 0; flex-wrap:wrap}
+  .logo{font-weight:900; font-size:1.5rem; letter-spacing:.5px; direction:ltr}
+  .logo b{color:var(--gold)}
+  .bar .route-note{margin-inline-start:auto; color:var(--muted); font-weight:700; font-size:.92rem}
+
+  main{padding:48px 0 56px}
+  .layout{
+    display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:start;
+  }
+  .layout>*{min-width:0}
+
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid rgba(255,194,77,.45); color:var(--gold);
+    background:rgba(255,194,77,.08); border-radius:999px;
+    padding:5px 14px; font-size:.86rem; font-weight:700;
+  }
+  .pill i{width:7px; height:7px; border-radius:50%; background:var(--gold)}
+  h1{font-size:clamp(2rem,5vw,3.3rem); line-height:1.32; margin:18px 0 14px; font-weight:900}
+  h1 .gold{color:var(--gold)}
+  .lede{color:var(--muted); font-size:1.08rem; margin:0 0 28px; max-width:33rem}
+  .lede strong{color:var(--text)}
+
+  .routes{display:flex; flex-direction:column; gap:10px; margin:0 0 24px; padding:0; list-style:none}
+  .routes li{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    background:rgba(14,23,48,.72); border:1px solid var(--line);
+    border-radius:14px; padding:12px 16px; font-weight:800;
+  }
+  .routes .from{color:var(--muted); font-weight:700}
+  .routes .arrow{color:var(--gold); font-weight:900}
+  .routes .code{
+    margin-inline-start:auto; color:var(--gold); direction:ltr; unicode-bidi:embed;
+    border:1px solid rgba(255,194,77,.4); border-radius:8px; padding:0 8px; font-size:.88rem;
+  }
+  .routes .cur{color:var(--muted); font-weight:600; font-size:.92rem}
+  .safety{color:var(--faint); font-size:.92rem; margin:0}
+
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:var(--radius); padding:26px;
+    box-shadow:0 24px 60px rgba(0,0,0,.35);
+  }
+  .card h2{margin:0 0 4px; font-size:1.45rem; font-weight:900}
+  .card .sub{color:var(--muted); margin:0 0 20px; font-size:.96rem}
+  .field{margin-bottom:16px}
+  label.f,span.f{display:block; font-weight:700; font-size:.93rem; margin-bottom:8px; color:var(--muted)}
+  input[type="text"],input[type="number"]{
+    width:100%; min-height:50px; background:var(--field); color:var(--text);
+    border:1px solid var(--line2); border-radius:12px; padding:12px 14px;
+  }
+  input::placeholder{color:var(--faint)}
+  input:focus{border-color:var(--gold); outline:none; box-shadow:0 0 0 3px rgba(255,194,77,.18)}
+  input[aria-invalid="true"]{border-color:var(--red)}
+  .amount-wrap{position:relative}
+  .amount-wrap .eur{
+    position:absolute; inset-inline-end:14px; top:50%; transform:translateY(-50%);
+    color:var(--gold); font-weight:900; pointer-events:none;
+  }
+  .amount-wrap input{padding-inline-end:42px}
+
+  .dest{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+  .dest button{
+    min-height:56px; background:var(--field); color:var(--muted);
+    border:1px solid var(--line2); border-radius:12px; padding:8px 6px;
+    cursor:pointer; font-weight:800; font-size:1rem; line-height:1.45;
+  }
+  .dest button small{display:block; font-size:.74rem; font-weight:700; direction:ltr}
+  .dest button[aria-pressed="true"]{
+    color:var(--gold-ink); border-color:transparent;
+    background:linear-gradient(180deg,var(--gold),var(--gold2));
+  }
+
+  .wa-btn{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    width:100%; min-height:56px; margin-top:22px; border:0; border-radius:14px;
+    background:linear-gradient(180deg,var(--wa),var(--wa-dark)); color:#fff;
+    font-weight:900; font-size:1.08rem; cursor:pointer;
+    box-shadow:0 12px 30px rgba(37,211,102,.25);
+  }
+  .wa-btn:hover{filter:brightness(1.06)}
+  .wa-btn svg{flex:none}
+  .form-error{display:none; color:var(--red); font-weight:700; font-size:.92rem; margin:14px 0 0}
+  .form-note{color:var(--faint); font-size:.86rem; margin:14px 0 0; text-align:center}
+
+  .steps{
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:48px;
+  }
+  .step{background:rgba(14,23,48,.72); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .step .n{
+    width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background:rgba(255,194,77,.12); color:var(--gold); font-weight:900; font-size:1.1rem; margin-bottom:10px;
+  }
+  .step h3{margin:0 0 4px; font-size:1.05rem}
+  .step p{margin:0; color:var(--muted); font-size:.94rem}
+
+  footer{border-top:1px solid var(--line); padding:24px 0 36px; color:var(--faint); font-size:.88rem}
+  .foot{display:flex; gap:16px; align-items:center; flex-wrap:wrap}
+  .foot p{margin:0; max-width:42rem}
+  .foot .logo{font-size:1.15rem; margin-inline-start:auto}
+
+  @media (max-width:860px){
+    main{padding:34px 0 44px}
+    .layout{grid-template-columns:minmax(0,1fr); gap:30px}
+    .steps{grid-template-columns:minmax(0,1fr); margin-top:34px}
+    h1{font-size:clamp(1.85rem,8.5vw,2.6rem)}
+    .lede{font-size:1rem; margin-bottom:22px}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 16px}
+    .card{padding:20px 18px}
+    .bar .route-note{display:none}
+    .routes li{padding:10px 14px}
+    .dest button{font-size:.95rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">FAST<b>SUB</b></div>
+    <div class="route-note">أوروبا ← السودان · مصر · السعودية</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+
+    <div>
+      <span class="pill"><i></i> تحويل من أوروبا باليورو</span>
+      <h1>حوّل قروشك للسودان ومصر والسعودية <span class="gold">ببساطة</span></h1>
+      <p class="lede">عبّي الفورم وارسلو لينا في واتساب، وبنرد عليك <strong>بسعر اليوم والمبلغ الحيصل بالضبط</strong>. لو السعر ناسبك بنتمّم التحويل معاك خطوة بخطوة — وخلاص.</p>
+
+      <ul class="routes">
+        <li><span class="from">أوروبا</span><span class="arrow">←</span><span>السودان</span><span class="cur">جنيه سوداني</span><span class="code">SDG</span></li>
+        <li><span class="from">أوروبا</span><span class="arrow">←</span><span>مصر</span><span class="cur">جنيه مصري</span><span class="code">EGP</span></li>
+        <li><span class="from">أوروبا</span><span class="arrow">←</span><span>السعودية</span><span class="cur">ريال سعودي</span><span class="code">SAR</span></li>
+      </ul>
+
+      <p class="safety">ما تدفع أي مبلغ قبل ما نأكّد ليك السعر وتفاصيل التحويل في واتساب.</p>
+    </div>
+
+    <div class="card">
+      <h2>اطلب تحويل</h2>
+      <p class="sub">ثلاثة بيانات بس، وطلبك بيصلنا في واتساب جاهز.</p>
+      <form id="orderForm" novalidate>
+        <div class="field">
+          <label class="f" for="senderName">اسمك</label>
+          <input type="text" id="senderName" placeholder="اسمك الكريم" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="f" for="recipientName">اسم المحوَّل إليه</label>
+          <input type="text" id="recipientName" placeholder="اسم المستلم بالكامل">
+        </div>
+        <div class="field">
+          <label class="f" for="amount">المبلغ باليورو</label>
+          <div class="amount-wrap">
+            <input type="number" id="amount" inputmode="decimal" min="0" step="any" placeholder="مثال: 200">
+            <span class="eur" aria-hidden="true">€</span>
+          </div>
+        </div>
+        <div class="field">
+          <span class="f" id="destLabel">التحويل لوين؟</span>
+          <div class="dest" role="group" aria-labelledby="destLabel">
+            <button type="button" data-dest="السودان" aria-pressed="true">السودان<small>SDG</small></button>
+            <button type="button" data-dest="مصر" aria-pressed="false">مصر<small>EGP</small></button>
+            <button type="button" data-dest="السعودية" aria-pressed="false">السعودية<small>SAR</small></button>
+          </div>
+        </div>
+
+        <button type="submit" class="wa-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          أرسل الطلب في واتساب
+        </button>
+        <p class="form-error" id="formError" role="alert"></p>
+        <p class="form-note">بيفتح واتساب برسالة جاهزة فيها بياناتك — راجعها واضغط إرسال.</p>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>عبّي الفورم</h3><p>اسمك، اسم المحوَّل إليه، المبلغ، والوجهة.</p></div>
+    <div class="step"><div class="n">2</div><h3>بنوريك السعر</h3><p>بنرد عليك في واتساب بسعر اليوم والمبلغ الحيصل المستلم.</p></div>
+    <div class="step"><div class="n">3</div><h3>نتمّم التحويل</h3><p>لو وافقت على السعر، بنكمّل معاك باقي التفاصيل لحدّي ما يصل المبلغ.</p></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>أسعار التحويل بتتغيّر مع السوق، والسعر الملزم لطلبك هو البنأكّدو ليك في واتساب قبل الدفع.</p>
+    <div class="logo">FAST<b>SUB</b></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var WHATSAPP_NUMBER = "201223871232";
+  var destination = "السودان";
+
+  function $(id){ return document.getElementById(id); }
+
+  var destButtons = document.querySelectorAll(".dest button");
+  Array.prototype.forEach.call(destButtons, function(btn){
+    btn.addEventListener("click", function(){
+      destination = btn.getAttribute("data-dest");
+      Array.prototype.forEach.call(destButtons, function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+    });
+  });
+
+  ["senderName","recipientName","amount"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      $(id).removeAttribute("aria-invalid");
+      $("formError").style.display = "none";
+    });
+  });
+
+  $("orderForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var sender = $("senderName").value.trim();
+    var recipient = $("recipientName").value.trim();
+    var amount = parseFloat($("amount").value);
+
+    var missing = null;
+    if(!sender) missing = { id:"senderName", msg:"اكتب اسمك أول." };
+    else if(!recipient) missing = { id:"recipientName", msg:"اكتب اسم المحوَّل إليه." };
+    else if(!isFinite(amount) || amount <= 0) missing = { id:"amount", msg:"دخّل مبلغ صحيح باليورو." };
+
+    if(missing){
+      var err = $("formError");
+      err.textContent = missing.msg;
+      err.style.display = "block";
+      $(missing.id).setAttribute("aria-invalid", "true");
+      $(missing.id).focus();
+      return;
+    }
+
+    var amountText = amount.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    var message = [
+      "طلب تحويل — FASTSUB",
+      "اسمي: " + sender,
+      "المحوَّل إليه: " + recipient,
+      "المبلغ: €" + amountText,
+      "الوجهة: " + destination,
+      "داير أعرف سعر اليوم والمبلغ الحيصل."
+    ].join("\n");
+
+    var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+    window.open(url, "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>

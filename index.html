@@ -12,7 +12,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 a{color:inherit;text-decoration:none}
 img{max-width:100%}
 .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 14px rgba(20,20,20,.06);z-index:20}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 14px rgba(20,20,20,.06);z-index:60}
 header:after{content:"";display:block;height:3px;background:linear-gradient(90deg,#0e7490,#14b8a6,#e9b44c,#d97706)}
 nav{display:flex;align-items:center;padding:14px 0}
 .logo{font-size:27px;font-weight:800;letter-spacing:-.5px;margin-inline-end:auto;background:linear-gradient(90deg,#0b3b4a,#0e7490 55%,#d97706);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -25,16 +25,37 @@ section{padding:38px 0 56px}
 h2{font-size:28px;margin-bottom:26px;letter-spacing:-.3px}
 h2:after{content:"";display:block;width:74px;height:4px;border-radius:99px;margin-top:10px;background:linear-gradient(90deg,#0e7490,#e9b44c)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.card{position:relative;overflow:hidden;border:1px solid #f0e8d8;border-radius:22px;padding:16px 16px 20px;text-align:center;background:#fff;box-shadow:0 6px 22px rgba(20,20,20,.06);transition:transform .35s ease,box-shadow .35s ease}
+.card{position:relative;overflow:hidden;border:1px solid #f0e8d8;border-radius:22px;padding:16px 16px 20px;text-align:center;background:#fff;box-shadow:0 6px 22px rgba(20,20,20,.06);transition:transform .35s ease,box-shadow .35s ease;cursor:pointer}
 .card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0e7490,#14b8a6,#e9b44c)}
 .card:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(11,59,74,.14)}
 .card img{width:100%;aspect-ratio:4/5;object-fit:contain;object-position:center;padding:14px;border-radius:16px;background:radial-gradient(120% 100% at 50% 0%,#ffffff 0%,#f6f1e7 58%,#e9f3f2 100%);display:block;transition:transform .45s ease}
 .card:hover img{transform:scale(1.04)}
 .card h3{font-size:16px;line-height:1.5;margin:16px 0 6px;min-height:48px}
 .price{font-size:21px;font-weight:800;color:#0e7490;margin-bottom:14px}
-.btn{display:inline-block;background:linear-gradient(135deg,#141414,#0b3b4a);color:#fff;border-radius:999px;padding:11px 34px;font-weight:600;box-shadow:0 6px 16px rgba(11,59,74,.22);transition:transform .25s,box-shadow .25s,filter .25s}
+.btn{display:inline-block;background:linear-gradient(135deg,#141414,#0b3b4a);color:#fff;border-radius:999px;padding:11px 34px;font-weight:600;box-shadow:0 6px 16px rgba(11,59,74,.22);transition:transform .25s,box-shadow .25s,filter .25s;border:0;cursor:pointer;font-family:inherit;font-size:16px}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.18);box-shadow:0 10px 22px rgba(11,59,74,.28)}
 footer{border-top:1px solid #f0e8d8;padding:42px 0 34px;text-align:center;color:#666}
+.detail{position:fixed;inset:0;background:rgba(255,255,255,.98);z-index:50;overflow-y:auto;display:none;padding:96px 0 56px}
+.detail.open{display:block}
+.detail .panel{max-width:1020px;margin:0 auto;padding:0 22px}
+.backBtn{background:#fff;border:1.5px solid #111;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;font-weight:600;font-size:15px;margin-bottom:22px}
+.backBtn:hover{background:#111;color:#fff}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:start}
+.dimg{width:100%;aspect-ratio:4/5;max-height:72vh;object-fit:contain;object-position:center;padding:18px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#ffffff 0%,#f6f1e7 58%,#e9f3f2 100%);box-shadow:0 14px 36px rgba(11,59,74,.12);display:block}
+.dinfo h2{font-size:clamp(24px,3.4vw,36px);line-height:1.35;margin-bottom:8px}
+.dinfo h2:after{display:none}
+.dinfo .enName{color:#777;font-size:16px;margin-bottom:16px}
+.dinfo .price{font-size:30px;margin-bottom:16px}
+.dinfo .desc{color:#444;font-size:17px;line-height:1.8;margin-bottom:26px}
+.dinfo .btn{padding:14px 46px;font-size:17px}
+.other{margin-top:52px}
+.other h3{font-size:22px;margin-bottom:18px}
+.orow{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px}
+.ocard{flex:0 0 168px;border:1px solid #f0e8d8;border-radius:18px;padding:10px;text-align:center;background:#fff;cursor:pointer;box-shadow:0 5px 16px rgba(20,20,20,.05);transition:transform .3s,box-shadow .3s}
+.ocard:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(11,59,74,.13)}
+.ocard img{width:100%;aspect-ratio:4/5;object-fit:contain;padding:8px;border-radius:12px;background:radial-gradient(120% 100% at 50% 0%,#ffffff 0%,#f6f1e7 58%,#e9f3f2 100%);display:block}
+.ocard .oname{font-size:13px;line-height:1.45;margin:10px 0 4px;min-height:38px}
+.ocard .oprice{font-weight:800;color:#0e7490}
 @media(max-width:720px){
 .wrap{padding:0 14px}
 .hero{padding:38px 16px 4px}
@@ -47,6 +68,12 @@ h2{font-size:24px;margin-bottom:20px}
 .card h3{font-size:14px;min-height:63px;margin:12px 0 4px}
 .price{font-size:18px;margin-bottom:10px}
 .btn{padding:9px 20px;font-size:14px}
+.detail{padding-top:84px}
+.detail .panel{padding:0 14px}
+.dgrid{grid-template-columns:minmax(0,1fr);gap:24px}
+.dimg{max-height:58vh}
+.dinfo .btn{width:100%;text-align:center;padding:14px 20px;font-size:16px}
+.ocard{flex-basis:140px}
 }
 @media(max-width:380px){.grid{gap:10px}.card h3{font-size:13px}}
 </style>
@@ -64,31 +91,112 @@ h2{font-size:24px;margin-bottom:20px}
 <h2 data-ar="الأكثر مبيعاً" data-en="Bestsellers">الأكثر مبيعاً</h2>
 <div class="grid">
 
-<div class="card"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/mediamodifier_image_22_611627e3-b99a-4933-91cb-5d523f3c1dc7.png?v=1755198566" alt="iPhone Premium Pack"><h3 data-ar="باقة آيفون بريميوم: أكثر من 15 خلفية + شرح الويدجت" data-en="iPhone Premium Pack: 15+ Wallpapers + 2 Widgets Tutorial">باقة آيفون بريميوم: أكثر من 15 خلفية + شرح الويدجت</h3><div class="price">€11.99</div><a class="btn" href="https://checkout.revolut.com/pay/0d464136-6eb8-4586-8539-ebd05ac2c3d3" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
+<div class="card" data-i="0"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/mediamodifier_image_22_611627e3-b99a-4933-91cb-5d523f3c1dc7.png?v=1755198566" alt="iPhone Premium Pack"><h3 data-ar="باقة آيفون بريميوم: أكثر من 15 خلفية + شرح الويدجت" data-en="iPhone Premium Pack: 15+ Wallpapers + 2 Widgets Tutorial">باقة آيفون بريميوم: أكثر من 15 خلفية + شرح الويدجت</h3><div class="price">€11.99</div><a class="btn" href="https://checkout.revolut.com/pay/0d464136-6eb8-4586-8539-ebd05ac2c3d3" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
 
-<div class="card"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/15_972fe28e-9819-46f7-bd1e-5d07c46b4a4f.png?v=1755912482" alt="Samsung Android Premium Pack"><h3 data-ar="باقة سامسونج/أندرويد بريميوم: 10 خلفيات + 3 أدلة تخصيص" data-en="Samsung/Android Premium Pack: 10 Wallpapers + 3 Customization Guides">باقة سامسونج/أندرويد بريميوم: 10 خلفيات + 3 أدلة تخصيص</h3><div class="price">€14.99</div><a class="btn" href="https://checkout.revolut.com/pay/9bd508b3-8fc9-487c-b4c2-34f19cdfd02d" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
+<div class="card" data-i="1"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/15_972fe28e-9819-46f7-bd1e-5d07c46b4a4f.png?v=1755912482" alt="Samsung Android Premium Pack"><h3 data-ar="باقة سامسونج/أندرويد بريميوم: 10 خلفيات + 3 أدلة تخصيص" data-en="Samsung/Android Premium Pack: 10 Wallpapers + 3 Customization Guides">باقة سامسونج/أندرويد بريميوم: 10 خلفيات + 3 أدلة تخصيص</h3><div class="price">€14.99</div><a class="btn" href="https://checkout.revolut.com/pay/9bd508b3-8fc9-487c-b4c2-34f19cdfd02d" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
 
-<div class="card"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/1000246388.png?v=1794610959" alt="Samsung Android Premium Pack setups"><h3 data-ar="باقة سامسونج/أندرويد بريميوم: 10 خلفيات + 5 إعدادات مخصصة" data-en="Samsung/Android Premium Pack: 10 Wallpapers + 5 Custom Setups">باقة سامسونج/أندرويد بريميوم: 10 خلفيات + 5 إعدادات مخصصة</h3><div class="price">€16.99</div><a class="btn" href="https://checkout.revolut.com/pay/0ce17aac-48fc-49ce-ad01-c762f7cd7d28" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
+<div class="card" data-i="2"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/1000246388.png?v=1794610959" alt="Samsung Android Premium Pack setups"><h3 data-ar="باقة سامسونج/أندرويد بريميوم: 10 خلفيات + 5 إعدادات مخصصة" data-en="Samsung/Android Premium Pack: 10 Wallpapers + 5 Custom Setups">باقة سامسونج/أندرويد بريميوم: 10 خلفيات + 5 إعدادات مخصصة</h3><div class="price">€16.99</div><a class="btn" href="https://checkout.revolut.com/pay/0ce17aac-48fc-49ce-ad01-c762f7cd7d28" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
 
-<div class="card"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/1_79cf2aa6-3cf0-456e-a81d-1efa8c9a1787.png?v=1759183854" alt="Samsung Android Ultimate Pack"><h3 data-ar="باقة سامسونج/أندرويد ألتميت: أكثر من 30 خلفية + 10 أدلة تخصيص" data-en="Samsung/Android Ultimate Pack: 30+ Wallpapers + 10 Customization Guides">باقة سامسونج/أندرويد ألتميت: أكثر من 30 خلفية + 10 أدلة تخصيص</h3><div class="price">€26.99</div><a class="btn" href="https://checkout.revolut.com/pay/ecbcb000-f908-47bc-bae9-ef185d3fb7aa" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
+<div class="card" data-i="3"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/1_79cf2aa6-3cf0-456e-a81d-1efa8c9a1787.png?v=1759183854" alt="Samsung Android Ultimate Pack"><h3 data-ar="باقة سامسونج/أندرويد ألتميت: أكثر من 30 خلفية + 10 أدلة تخصيص" data-en="Samsung/Android Ultimate Pack: 30+ Wallpapers + 10 Customization Guides">باقة سامسونج/أندرويد ألتميت: أكثر من 30 خلفية + 10 أدلة تخصيص</h3><div class="price">€26.99</div><a class="btn" href="https://checkout.revolut.com/pay/ecbcb000-f908-47bc-bae9-ef185d3fb7aa" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
 
-<div class="card"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/galaxy-z-fold7-silver-mockup_3.png?v=1787698617" alt="Z Fold Android Premium Pack"><h3 data-ar="باقة زد فولد/أندرويد بريميوم: أكثر من 15 خلفية + 3 أدلة تخصيص" data-en="Z Fold/Android Premium Pack: 15+ Wallpapers + 3 Customization Guides">باقة زد فولد/أندرويد بريميوم: أكثر من 15 خلفية + 3 أدلة تخصيص</h3><div class="price">€16.99</div><a class="btn" href="https://checkout.revolut.com/pay/95c6b3c3-4288-495c-9d89-2c31778ed2e1" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
+<div class="card" data-i="4"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/galaxy-z-fold7-silver-mockup_3.png?v=1787698617" alt="Z Fold Android Premium Pack"><h3 data-ar="باقة زد فولد/أندرويد بريميوم: أكثر من 15 خلفية + 3 أدلة تخصيص" data-en="Z Fold/Android Premium Pack: 15+ Wallpapers + 3 Customization Guides">باقة زد فولد/أندرويد بريميوم: أكثر من 15 خلفية + 3 أدلة تخصيص</h3><div class="price">€16.99</div><a class="btn" href="https://checkout.revolut.com/pay/95c6b3c3-4288-495c-9d89-2c31778ed2e1" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
 
-<div class="card"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/mediamodifier_image_24_942acab0-de12-4006-84ef-9dadf384ea15.png?v=1770238765" alt="10 Wallpaper Sets"><h3 data-ar="10 مجموعات خلفيات + شرح الويدجت" data-en="10 Wallpaper Sets + Widgets Tutorial">10 مجموعات خلفيات + شرح الويدجت</h3><div class="price">€9.99</div><a class="btn" href="https://checkout.revolut.com/pay/65f07f7b-baab-4310-a9f2-c72dcdf68910" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
+<div class="card" data-i="5"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0812/7089/9019/files/mediamodifier_image_24_942acab0-de12-4006-84ef-9dadf384ea15.png?v=1770238765" alt="10 Wallpaper Sets"><h3 data-ar="10 مجموعات خلفيات + شرح الويدجت" data-en="10 Wallpaper Sets + Widgets Tutorial">10 مجموعات خلفيات + شرح الويدجت</h3><div class="price">€9.99</div><a class="btn" href="https://checkout.revolut.com/pay/65f07f7b-baab-4310-a9f2-c72dcdf68910" target="_blank" rel="noopener" data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</a></div>
 
 </div></div></section>
 <footer><div class="wrap">
 <p>fastsub.work</p><p>© 2026 itheme</p>
 </div></footer>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true">
+<div class="panel">
+<button class="backBtn" id="backBtn" type="button"></button>
+<div class="dgrid">
+<div><img class="dimg" id="dImg" src="" alt=""></div>
+<div class="dinfo">
+<h2 id="dName"></h2>
+<div class="enName" id="dEnName"></div>
+<div class="price" id="dPrice"></div>
+<p class="desc" id="dDesc"></p>
+<a class="btn" id="dBuy" href="#" target="_blank" rel="noopener"></a>
+</div>
+</div>
+<div class="other">
+<h3 id="otherTitle"></h3>
+<div class="orow" id="otherRow"></div>
+</div>
+</div>
+</div>
+
 <script>
+var PRODUCTS=[
+{ar:'باقة آيفون بريميوم: أكثر من 15 خلفية + شرح الويدجت',en:'iPhone Premium Pack: 15+ Wallpapers + 2 Widgets Tutorial',price:'€11.99',img:'https://cdn.shopify.com/s/files/1/0812/7089/9019/files/mediamodifier_image_22_611627e3-b99a-4933-91cb-5d523f3c1dc7.png?v=1755198566',link:'https://checkout.revolut.com/pay/0d464136-6eb8-4586-8539-ebd05ac2c3d3',descAr:'تحتوي الباقة على أكثر من 15 خلفية مصممة للآيفون، مع شرحين لإعداد الويدجت خطوة بخطوة حتى تحصل على نفس المظهر في الصورة.',descEn:'More than 15 wallpapers designed for iPhone, plus 2 step-by-step widget tutorials so you can recreate the exact look in the preview.'},
+{ar:'باقة سامسونج/أندرويد بريميوم: 10 خلفيات + 3 أدلة تخصيص',en:'Samsung/Android Premium Pack: 10 Wallpapers + 3 Customization Guides',price:'€14.99',img:'https://cdn.shopify.com/s/files/1/0812/7089/9019/files/15_972fe28e-9819-46f7-bd1e-5d07c46b4a4f.png?v=1755912482',link:'https://checkout.revolut.com/pay/9bd508b3-8fc9-487c-b4c2-34f19cdfd02d',descAr:'تحتوي الباقة على 10 خلفيات لأجهزة سامسونج وأندرويد، مع 3 أدلة تخصيص تشرح إعداد الشاشة الرئيسية خطوة بخطوة.',descEn:'10 wallpapers for Samsung and Android phones, plus 3 customization guides that walk you through the home-screen setup step by step.'},
+{ar:'باقة سامسونج/أندرويد بريميوم: 10 خلفيات + 5 إعدادات مخصصة',en:'Samsung/Android Premium Pack: 10 Wallpapers + 5 Custom Setups',price:'€16.99',img:'https://cdn.shopify.com/s/files/1/0812/7089/9019/files/1000246388.png?v=1794610959',link:'https://checkout.revolut.com/pay/0ce17aac-48fc-49ce-ad01-c762f7cd7d28',descAr:'تحتوي الباقة على 10 خلفيات لأجهزة سامسونج وأندرويد، مع 5 إعدادات شاشة مخصصة جاهزة للتطبيق بنفس مظهر الصور.',descEn:'10 wallpapers for Samsung and Android phones, plus 5 ready-made custom home-screen setups matching the preview look.'},
+{ar:'باقة سامسونج/أندرويد ألتميت: أكثر من 30 خلفية + 10 أدلة تخصيص',en:'Samsung/Android Ultimate Pack: 30+ Wallpapers + 10 Customization Guides',price:'€26.99',img:'https://cdn.shopify.com/s/files/1/0812/7089/9019/files/1_79cf2aa6-3cf0-456e-a81d-1efa8c9a1787.png?v=1759183854',link:'https://checkout.revolut.com/pay/ecbcb000-f908-47bc-bae9-ef185d3fb7aa',descAr:'الباقة الأكبر: أكثر من 30 خلفية لأجهزة سامسونج وأندرويد، مع 10 أدلة تخصيص كاملة لإعدادات مختلفة للشاشة الرئيسية.',descEn:'The biggest pack: more than 30 wallpapers for Samsung and Android phones, plus 10 full customization guides for different home-screen setups.'},
+{ar:'باقة زد فولد/أندرويد بريميوم: أكثر من 15 خلفية + 3 أدلة تخصيص',en:'Z Fold/Android Premium Pack: 15+ Wallpapers + 3 Customization Guides',price:'€16.99',img:'https://cdn.shopify.com/s/files/1/0812/7089/9019/files/galaxy-z-fold7-silver-mockup_3.png?v=1787698617',link:'https://checkout.revolut.com/pay/95c6b3c3-4288-495c-9d89-2c31778ed2e1',descAr:'تحتوي الباقة على أكثر من 15 خلفية مصممة لأجهزة زد فولد وأندرويد، مع 3 أدلة تخصيص لإعداد الشاشة خطوة بخطوة.',descEn:'More than 15 wallpapers designed for Z Fold and Android phones, plus 3 customization guides for setting up your screen step by step.'},
+{ar:'10 مجموعات خلفيات + شرح الويدجت',en:'10 Wallpaper Sets + Widgets Tutorial',price:'€9.99',img:'https://cdn.shopify.com/s/files/1/0812/7089/9019/files/mediamodifier_image_24_942acab0-de12-4006-84ef-9dadf384ea15.png?v=1770238765',link:'https://checkout.revolut.com/pay/65f07f7b-baab-4310-a9f2-c72dcdf68910',descAr:'تحتوي الباقة على 10 مجموعات خلفيات متنوعة، مع شرح لإعداد الويدجت حتى تكمل مظهر شاشتك الرئيسية.',descEn:'10 varied wallpaper sets, plus a widgets tutorial to complete your home-screen look.'}
+];
 var lang='ar';
+var current=-1;
+var detail=document.getElementById('detail');
+function renderDetail(i){
+current=i;
+var p=PRODUCTS[i];
+document.getElementById('dImg').src=p.img;
+document.getElementById('dImg').alt=p.en;
+document.getElementById('dName').textContent=(lang==='ar')?p.ar:p.en;
+document.getElementById('dEnName').textContent=(lang==='ar')?p.en:p.ar;
+document.getElementById('dPrice').textContent=p.price;
+document.getElementById('dDesc').textContent=(lang==='ar')?p.descAr:p.descEn;
+var buy=document.getElementById('dBuy');
+buy.href=p.link;
+buy.textContent=(lang==='ar')?'اشترِ الآن':'Buy now';
+document.getElementById('backBtn').textContent=(lang==='ar')?'→ رجوع':'← Back';
+document.getElementById('otherTitle').textContent=(lang==='ar')?'منتجات أخرى':'Other products';
+var row=document.getElementById('otherRow');
+row.innerHTML='';
+PRODUCTS.forEach(function(q,j){
+if(j===i)return;
+var d=document.createElement('div');
+d.className='ocard';
+d.innerHTML='<img loading="lazy" src="'+q.img+'" alt="'+q.en+'"><div class="oname"></div><div class="oprice">'+q.price+'</div>';
+d.querySelector('.oname').textContent=(lang==='ar')?q.ar:q.en;
+d.addEventListener('click',function(){openDetail(j);});
+row.appendChild(d);
+});
+}
+function openDetail(i){
+renderDetail(i);
+detail.classList.add('open');
+detail.scrollTop=0;
+document.body.style.overflow='hidden';
+try{history.replaceState(null,'','#product-'+(i+1));}catch(e){}
+}
+function closeDetail(){
+detail.classList.remove('open');
+document.body.style.overflow='';
+current=-1;
+try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+}
+document.querySelectorAll('.card').forEach(function(card){
+card.addEventListener('click',function(ev){
+if(ev.target.closest('a.btn'))return;
+openDetail(parseInt(card.getAttribute('data-i'),10));
+});
+});
+document.getElementById('backBtn').addEventListener('click',closeDetail);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&current>=0)closeDetail();});
 document.getElementById('langBtn').addEventListener('click',function(){
 lang=(lang==='ar')?'en':'ar';
 document.documentElement.lang=lang;
 document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
 this.textContent=(lang==='ar')?'EN':'عربي';
 document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});
+if(current>=0)renderDetail(current);
 });
+var m=location.hash.match(/^#product-([1-6])$/);
+if(m)openDetail(parseInt(m[1],10)-1);
 </script>
 </body>
 </html>

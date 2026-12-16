@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>itheme</title>
+<meta name="description" content="itheme — original icon packs and wallpapers for your phone.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#111;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);border-bottom:1px solid #eee;z-index:10}
+nav{display:flex;align-items:center;gap:28px;padding:16px 0}
+.logo{font-size:26px;font-weight:800;margin-inline-end:auto}
+nav a{font-size:15px;color:#333}
+#langBtn{border:1px solid #111;background:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font-family:inherit}
+#langBtn:hover{background:#111;color:#fff}
+.hero{text-align:center;padding:72px 24px 40px}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.15;margin-bottom:16px}
+.hero p{max-width:620px;margin:0 auto 28px;color:#555;font-size:18px}
+.btn{display:inline-block;background:#111;color:#fff;border-radius:999px;padding:13px 34px;font-weight:600}
+.btn.ghost{background:#fff;color:#111;border:1px solid #111}
+section{padding:48px 0}
+h2{font-size:30px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.card{border:1px solid #eee;border-radius:20px;padding:32px 24px 28px;text-align:center}
+.card h3{font-size:20px;margin:22px 0 6px}
+.desc{color:#666;font-size:15px;margin-bottom:12px}
+.price{font-size:22px;font-weight:800;margin-bottom:16px}
+.soon{display:inline-block;background:#f2f2f2;color:#777;border-radius:999px;padding:10px 26px;font-weight:600}
+.phone{width:190px;height:390px;margin:0 auto;background:#111;border-radius:40px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.screen{position:relative;height:100%;border-radius:32px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#083344,#0e7490 34%,#d97706 66%,#92400e)}
+.screen.p2{background:linear-gradient(180deg,#022c22,#0f766e 40%,#65a30d 75%,#365314)}
+.screen.p3{background:linear-gradient(180deg,#1e1b4b,#4c1d95 45%,#b45309 85%,#78350f)}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:64px;height:18px;background:#000;border-radius:999px;z-index:3}
+.sun{position:absolute;top:96px;left:50%;transform:translateX(-50%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#fde68a,#f59e0b)}
+.pyr{position:absolute;bottom:118px;width:150px;height:96px;background:rgba(41,20,4,.82);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pyr.a{left:-34px}.pyr.b{right:-44px;height:72px;background:rgba(69,35,6,.78)}
+.river{position:absolute;left:0;right:0;bottom:0;height:118px;background:linear-gradient(180deg,rgba(14,116,144,.25),rgba(8,47,73,.92))}
+.river:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:44px;height:100%;background:linear-gradient(180deg,rgba(253,224,171,.75),rgba(253,224,171,0));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+.clock{position:absolute;top:44px;left:0;right:0;text-align:center;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.clock .t{font-size:40px;font-weight:700;line-height:1}
+.icons{position:absolute;left:16px;right:16px;bottom:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;z-index:2}
+.icons i{display:flex;align-items:center;justify-content:center;height:32px;border-radius:9px;background:rgba(255,255,255,.88);color:#0e7490;font-style:normal}
+.steps,.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.num{width:38px;height:38px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:14px}
+.step p,.why p{color:#555;font-size:15px}
+details{border-bottom:1px solid #eee;padding:16px 0}
+summary{font-weight:600;cursor:pointer}
+details p{color:#555;margin-top:8px;font-size:15px}
+footer{border-top:1px solid #eee;padding:44px 0 36px;text-align:center;color:#666}
+footer .btn{margin:14px 0 22px}
+@media(max-width:640px){nav{gap:16px}nav a{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#">itheme</a>
+<a href="#how" data-ar="كيف يعمل" data-en="How it works">كيف يعمل</a>
+<a href="#why" data-ar="لماذا itheme" data-en="Why itheme">لماذا itheme</a>
+<a href="#faq" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
+<button id="langBtn" type="button">EN</button>
+</nav></div></header>
+<div class="hero">
+<h1 data-ar="ثيمات مصممة لهاتفك." data-en="Themes made for your phone.">ثيمات مصممة لهاتفك.</h1>
+<p data-ar="حزم أيقونات وخلفيات أصلية، مصممة واحدة تلو الأخرى. بدون حشو — فقط مظهر جديد ونظيف لشاشتك الرئيسية." data-en="Original icon packs and wallpapers, designed one at a time. No bundles of filler — just a clean new look for your home screen.">حزم أيقونات وخلفيات أصلية، مصممة واحدة تلو الأخرى. بدون حشو — فقط مظهر جديد ونظيف لشاشتك الرئيسية.</p>
+<a class="btn" href="#shop" data-ar="تسوّق الحزم" data-en="Shop the packs">تسوّق الحزم</a>
+</div>
+<section id="shop"><div class="wrap">
+<h2 data-ar="الأكثر مبيعاً" data-en="Bestsellers">الأكثر مبيعاً</h2>
+<div class="grid">
+<div class="card">
+<div class="phone"><div class="screen"><div class="island"></div><div class="sun"></div><div class="pyr a"></div><div class="pyr b"></div><div class="river"></div><div class="clock"><div class="t">9:41</div><div>Nile Nights</div></div><div class="icons"><i>☀</i><i>☾</i><i>✦</i><i>♆</i><i>⬢</i><i>◆</i><i>✿</i><i>☰</i></div></div></div>
+<h3 data-ar="حزمة Nile Nights للآيفون" data-en="Nile Nights iPhone Pack">حزمة Nile Nights للآيفون</h3>
+<p class="desc" data-ar="24 أيقونة + 3 خلفيات + دليل الإعداد" data-en="24 icons + 3 wallpapers + setup guide">24 أيقونة + 3 خلفيات + دليل الإعداد</p>
+<div class="price">€5</div>
+<a class="btn" href="https://revolut.me/ezzeldintaha" target="_blank" rel="noopener" data-ar="الشراء عبر Revolut" data-en="Buy with Revolut">الشراء عبر Revolut</a>
+</div>
+<div class="card">
+<div class="phone"><div class="screen p2"><div class="island"></div><div class="sun"></div><div class="pyr a"></div><div class="pyr b"></div><div class="river"></div><div class="clock"><div class="t">9:41</div><div>Android</div></div><div class="icons"><i>☀</i><i>☾</i><i>✦</i><i>♆</i><i>⬢</i><i>◆</i><i>✿</i><i>☰</i></div></div></div>
+<h3 data-ar="حزمة سامسونج / أندرويد" data-en="Samsung / Android Pack">حزمة سامسونج / أندرويد</h3>
+<p class="desc" data-ar="أيقونات وخلفيات لأجهزة Galaxy وPixel" data-en="Icons + wallpapers for Galaxy and Pixel">أيقونات وخلفيات لأجهزة Galaxy وPixel</p>
+<div class="price">—</div>
+<span class="soon" data-ar="قريباً" data-en="Coming soon">قريباً</span>
+</div>
+<div class="card">
+<div class="phone"><div class="screen p3"><div class="island"></div><div class="sun"></div><div class="pyr a"></div><div class="pyr b"></div><div class="river"></div><div class="clock"><div class="t">9:41</div><div>Depth Effect</div></div><div class="icons"><i>☀</i><i>☾</i><i>✦</i><i>♆</i><i>⬢</i><i>◆</i><i>✿</i><i>☰</i></div></div></div>
+<h3 data-ar="خلفيات Depth Effect" data-en="Depth Effect Wallpapers">خلفيات Depth Effect</h3>
+<p class="desc" data-ar="خلفيات شاشة قفل بتأثير العمق" data-en="Lock-screen wallpapers with depth effect">خلفيات شاشة قفل بتأثير العمق</p>
+<div class="price">—</div>
+<span class="soon" data-ar="قريباً" data-en="Coming soon">قريباً</span>
+</div>
+</div></div></section>
+<section id="how"><div class="wrap">
+<h2 data-ar="كيف يعمل" data-en="How it works">كيف يعمل</h2>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3 data-ar="ادفع عبر Revolut" data-en="Pay with Revolut">ادفع عبر Revolut</h3><p data-ar="اضغط زر الشراء وادفع 5€." data-en="Tap buy and pay €5.">اضغط زر الشراء وادفع 5€.</p></div>
+<div class="step"><div class="num">2</div><h3 data-ar="راسلنا على واتساب" data-en="Message on WhatsApp">راسلنا على واتساب</h3><p data-ar="أرسل لقطة شاشة الدفع." data-en="Send your payment screenshot.">أرسل لقطة شاشة الدفع.</p></div>
+<div class="step"><div class="num">3</div><h3 data-ar="استلم الحزمة" data-en="Receive your pack">استلم الحزمة</h3><p data-ar="نرسل لك رابط التحميل + دليل الإعداد." data-en="We send the download link + setup guide.">نرسل لك رابط التحميل + دليل الإعداد.</p></div>
+</div></div></section>
+<section id="why"><div class="wrap">
+<h2 data-ar="لماذا itheme" data-en="Why itheme">لماذا itheme</h2>
+<div class="why">
+<div><h3 data-ar="أعمال أصلية" data-en="Original artwork">أعمال أصلية</h3><p data-ar="كل حزمة مصممة من الصفر، وليست مجمّعة من الإنترنت." data-en="Every pack is designed from scratch, not scraped from the internet.">كل حزمة مصممة من الصفر، وليست مجمّعة من الإنترنت.</p></div>
+<div><h3 data-ar="مصمم لمصر وخارجها" data-en="Made for Egypt and beyond">مصمم لمصر وخارجها</h3><p data-ar="بالعربية والإنجليزية، والدعم على واتساب." data-en="Arabic and English, support on WhatsApp.">بالعربية والإنجليزية، والدعم على واتساب.</p></div>
+<div><h3 data-ar="مساعدة فورية" data-en="Instant help">مساعدة فورية</h3><p data-ar="عالق في الإعداد؟ راسلنا وسنساعدك خطوة بخطوة." data-en="Stuck on setup? Message us and we will walk you through it.">عالق في الإعداد؟ راسلنا وسنساعدك خطوة بخطوة.</p></div>
+</div></div></section>
+<section id="faq"><div class="wrap">
+<h2 data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</h2>
+<details><summary data-ar="كيف أثبّت الحزمة؟" data-en="How do I install?">كيف أثبّت الحزمة؟</summary><p data-ar="ستحصل على دليل خطوة بخطوة مع التحميل. على الآيفون يتم الإعداد عبر تطبيق الاختصارات ويستغرق حوالي 10 دقائق." data-en="You get a step-by-step guide with the download. On iPhone it uses Shortcuts and takes about 10 minutes.">ستحصل على دليل خطوة بخطوة مع التحميل. على الآيفون يتم الإعداد عبر تطبيق الاختصارات ويستغرق حوالي 10 دقائق.</p></details>
+<details><summary data-ar="ماذا لو احتجت مساعدة؟" data-en="What if I need help?">ماذا لو احتجت مساعدة؟</summary><p data-ar="راسلنا على واتساب وسنرد عليك في أقرب وقت." data-en="Message us on WhatsApp and we will get back to you as soon as we can.">راسلنا على واتساب وسنرد عليك في أقرب وقت.</p></details>
+<details><summary data-ar="الاسترجاع؟" data-en="Refunds?">الاسترجاع؟</summary><p data-ar="المنتجات الرقمية لا يمكن إرجاعها، لكن إذا كان هناك خطأ ما سنصلحه أو نعيد لك المبلغ." data-en="Digital products cannot be returned, but if something is wrong we will fix it or refund you.">المنتجات الرقمية لا يمكن إرجاعها، لكن إذا كان هناك خطأ ما سنصلحه أو نعيد لك المبلغ.</p></details>
+</div></section>
+<footer><div class="wrap">
+<p data-ar="أسئلة؟ راسلنا على واتساب" data-en="Questions? Message us on WhatsApp">أسئلة؟ راسلنا على واتساب</p>
+<a class="btn ghost" href="https://wa.me/201223871232" target="_blank" rel="noopener">WhatsApp</a>
+<p>fastsub.work</p><p>© 2026 itheme</p>
+</div></footer>
+<script>
+var lang='ar';
+document.getElementById('langBtn').addEventListener('click',function(){
+lang=(lang==='ar')?'en':'ar';
+document.documentElement.lang=lang;
+document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+this.textContent=(lang==='ar')?'EN':'عربي';
+document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});
+});
+</script>
+</body>
+</html>
